@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 857.07730559372385,
+            "y": 216.78792940149333
+          },
+          "nodeIndex": "Metrics",
+          "nodeLineageTag": "a0fa91aa-a8f3-4223-b045-990f8756d048",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 357.80802107189459
+          },
+          "nodeIndex": "Dates",
+          "nodeLineageTag": "b12efe6e-2c06-4d35-8d15-0cc6937bb8f6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1141.0773055937238,
+            "y": 290.78792940149333
+          },
+          "nodeIndex": "Definitions",
+          "nodeLineageTag": "cc75c90a-e0c1-4a52-81c6-30e6536d3dd8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 623.07730559372385,
+            "y": 54.84343728369015
+          },
+          "nodeIndex": "Grades",
+          "nodeLineageTag": "81690c62-5507-49c9-8109-800d3cddebb7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1425.0773055937238,
+            "y": 266.78792940149333
+          },
+          "nodeIndex": "Highest DTI",
+          "nodeLineageTag": "e6e1a0f8-dc89-4676-a4e8-734d611659fe",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1709.0773055937238,
+            "y": 266.78792940149333
+          },
+          "nodeIndex": "Loan age",
+          "nodeLineageTag": "56fbf881-1db9-4d7f-bb8e-b3cc8c7e0fad",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.065912414752,
+            "y": 203.21709782634809
+          },
+          "nodeIndex": "Loans",
+          "nodeLineageTag": "20d1ca66-a1f2-41f7-987b-0a2220bd2507",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1993.0773055937238,
+            "y": 278.78792940149333
+          },
+          "nodeIndex": "Missing values",
+          "nodeLineageTag": "d3e33fcf-0750-4fb1-ad63-f97d6ee6d641",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.12086658435567,
+            "y": 555.57585880298666
+          },
+          "nodeIndex": "Purposes",
+          "nodeLineageTag": "8ddac9a5-ee74-40a4-bf8d-fd06f4c08062",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2277.0773055937238,
+            "y": 290.78792940149333
+          },
+          "nodeIndex": "Row counts",
+          "nodeLineageTag": "464ccb36-2823-400b-b315-f8d9d4be92df",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2561.0773055937238,
+            "y": 254.78792940149333
+          },
+          "nodeIndex": "Scenarios",
+          "nodeLineageTag": "dffab9df-294a-4183-9014-f8cf881d8a46",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2845.0773055937238,
+            "y": 216.78792940149333
+          },
+          "nodeIndex": "Segments",
+          "nodeLineageTag": "a43304a4-548a-49c2-9917-63c7d9547349",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 253.09673974101494,
+            "y": -50
+          },
+          "nodeIndex": "States",
+          "nodeLineageTag": "cfd493bf-edeb-4cc6-90b9-3ca579ad5af0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3129.0773055937238,
+            "y": 266.78792940149333
+          },
+          "nodeIndex": "Worst grade",
+          "nodeLineageTag": "e039cfae-ca0f-4f59-9ffd-8d0c3095b5e7",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

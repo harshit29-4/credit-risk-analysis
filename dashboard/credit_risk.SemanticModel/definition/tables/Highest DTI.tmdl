@@ -1,0 +1,18 @@
+table 'Highest DTI'
+	lineageTag: a2960df5-6269-456b-92fc-66ee47e3744e
+
+	column 'Highest debt-to-income accepted'
+		formatString: 0
+		lineageTag: bebd6f1b-3468-485b-bafb-cee6507fcf54
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Highest DTI' = calculated
+		mode: import
+		source = GENERATESERIES(10, 40, 1)
+

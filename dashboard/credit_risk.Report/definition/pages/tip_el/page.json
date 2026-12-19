@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "tip_el",
+  "displayName": "Tooltip: Expected loss",
+  "displayOption": "ActualSize",
+  "height": 120,
+  "width": 320,
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "tip_el",
+    "type": "Tooltip",
+    "parameters": []
+  }
+}

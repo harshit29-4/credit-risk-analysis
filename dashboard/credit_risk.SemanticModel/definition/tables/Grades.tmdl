@@ -1,0 +1,34 @@
+table Grades
+	lineageTag: d27c4782-57c7-451d-885d-6eb20c652315
+
+	column Sub-grade
+		dataType: string
+		isKey
+		lineageTag: 2dd38593-a6da-4b73-922d-bc1c168fef2c
+		summarizeBy: none
+		sourceColumn: sub_grade
+
+	column Grade
+		dataType: string
+		lineageTag: e307f6f4-be66-46c4-a51a-f1bedab3cef5
+		summarizeBy: none
+		sourceColumn: grade
+
+	column 'Grade rank'
+		dataType: int64
+		isHidden
+		lineageTag: 1616a395-b376-4633-8a62-aac876c8bbad
+		summarizeBy: none
+		sourceColumn: grade_rank
+
+	partition Grades = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(MartsFolder & "\dim_grade.parquet")),
+				    Columns = Table.SelectColumns(Source, {"sub_grade", "grade", "grade_rank"})
+				in
+				    Columns
+
+	annotation PBI_ResultType = Table
+

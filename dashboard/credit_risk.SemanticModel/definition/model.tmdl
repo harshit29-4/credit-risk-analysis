@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Loans","Dates","Grades","States","Purposes","Segments","Scenarios","Row counts","Missing values","Definitions","MartsFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Loans
+ref table Dates
+ref table Grades
+ref table States
+ref table Purposes
+ref table Segments
+ref table Scenarios
+ref table 'Row counts'
+ref table 'Missing values'
+ref table Definitions
+ref table 'Worst grade'
+ref table 'Highest DTI'
+ref table 'Loan age'
+ref table Metrics
+
+ref cultureInfo en-US
+

@@ -1,0 +1,18 @@
+table 'Worst grade'
+	lineageTag: f37c4dc7-ff0b-40af-8b11-8045fa521592
+
+	column 'Worst grade accepted'
+		formatString: 0
+		lineageTag: 5f03703b-fc7e-4844-85ff-41c7f2905502
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Worst grade' = calculated
+		mode: import
+		source = GENERATESERIES(1, 7, 1)
+

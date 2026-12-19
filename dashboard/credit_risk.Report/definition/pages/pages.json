@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "overview",
+    "executive",
+    "groups",
+    "explore",
+    "whatif",
+    "quality",
+    "tip_default",
+    "tip_lost",
+    "tip_lossrate",
+    "tip_el",
+    "tip_avoid"
+  ],
+  "activePageName": "overview"
+}

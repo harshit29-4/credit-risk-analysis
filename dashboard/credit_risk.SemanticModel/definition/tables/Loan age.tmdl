@@ -1,0 +1,13 @@
+table 'Loan age'
+	lineageTag: 853a6555-b187-4525-af23-7f37f40eb51b
+
+	column 'Months since issue'
+		formatString: 0
+		lineageTag: d08ec881-e6fe-4026-9496-4038105a415b
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Loan age' = calculated
+		mode: import
+		source = GENERATESERIES(0, 44, 1)
+

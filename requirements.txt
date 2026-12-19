@@ -1,0 +1,17 @@
+# lifelines needs pandas < 3
+pandas>=2.2,<3
+pyarrow
+duckdb
+numpy
+scipy
+statsmodels
+lifelines
+scikit-learn
+matplotlib
+seaborn
+plotly
+jupyter
+ipykernel
+kaggle
+requests
+markdown-it-py

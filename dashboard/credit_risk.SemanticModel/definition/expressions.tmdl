@@ -1,0 +1,6 @@
+/// Folder with the Parquet tables made by src/build_db.py. Set it to the full path on your PC
+expression MartsFolder = "C:\credit-risk-analysis\data\processed\marts" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e68a7575-d014-484d-8539-cfcb462eee57
+
+	annotation PBI_ResultType = Text
+

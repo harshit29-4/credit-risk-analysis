@@ -1,0 +1,40 @@
+table 'Missing values'
+	lineageTag: 656523cd-6ce1-4cce-92a7-ababdd805829
+
+	column Field
+		dataType: string
+		lineageTag: f1318ef1-7a38-4563-b4a4-77975214d12f
+		summarizeBy: none
+		sourceColumn: field
+
+	column Missing
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4887c256-0d13-4b8c-bf4e-c5130d850e2e
+		summarizeBy: sum
+		sourceColumn: missing
+
+	column 'Share missing'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: c9ebae30-eb54-4aa9-8fed-26ef32c6647f
+		summarizeBy: none
+		sourceColumn: missing_share
+
+	column 'How it is treated'
+		dataType: string
+		lineageTag: 19cdad81-fced-4cd8-9641-b05428df7e28
+		summarizeBy: none
+		sourceColumn: treatment
+
+	partition 'Missing values' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(MartsFolder & "\dashboard_missing.parquet")),
+				    Columns = Table.SelectColumns(Source, {"field", "missing", "missing_share", "treatment"})
+				in
+				    Columns
+
+	annotation PBI_ResultType = Table
+

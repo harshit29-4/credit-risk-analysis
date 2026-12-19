@@ -1,0 +1,196 @@
+/// One row per loan: 36-month loans issued 2012 to 2015
+table Loans
+	lineageTag: 961d973d-b3f7-4a14-821f-2f6cfc47bad2
+
+	column 'Loan ID'
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: c9cecdff-a063-4649-86be-03635a3c5d27
+		summarizeBy: none
+		sourceColumn: loan_id
+
+	column 'Issue month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 236eb9f9-c31e-490f-8265-16eed6278e29
+		summarizeBy: none
+		sourceColumn: issue_month
+
+	column 'Sub-grade key'
+		dataType: string
+		isHidden
+		lineageTag: 4df39769-d5ed-422c-bb88-b9f09fa366eb
+		summarizeBy: none
+		sourceColumn: sub_grade
+
+	column 'State key'
+		dataType: string
+		isHidden
+		lineageTag: a2dc9436-d12c-4c3e-b655-2e35178bb8c7
+		summarizeBy: none
+		sourceColumn: state_code
+
+	column 'Purpose key'
+		dataType: string
+		isHidden
+		lineageTag: aba6ea12-363a-4ada-b678-27f0d5bd941e
+		summarizeBy: none
+		sourceColumn: purpose
+
+	column Amount
+		dataType: double
+		formatString: \$#,0
+		lineageTag: fd365dbf-2963-4793-a52f-4f27e550674f
+		summarizeBy: sum
+		sourceColumn: funded_amnt
+
+	/// Yearly rate on the contract, in percent
+	column 'Interest rate'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6e663a0b-0fd8-4bac-9f80-ba4e890dd38f
+		summarizeBy: none
+		sourceColumn: int_rate
+
+	/// Middle of the FICO range at application
+	column 'Credit score'
+		dataType: double
+		formatString: 0
+		lineageTag: ae553501-03f5-4bfc-89e9-5ff356297aa9
+		summarizeBy: none
+		sourceColumn: fico_score
+
+	/// Monthly debt payments, without the mortgage and this loan, as a percentage of monthly income
+	column Debt-to-income
+		dataType: double
+		formatString: 0.0
+		lineageTag: d2c9f27d-43e2-4888-87ce-186f5ac02549
+		summarizeBy: none
+		sourceColumn: dti
+
+	column Income
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 10095002-df8d-433c-b911-260569751eb8
+		summarizeBy: none
+		sourceColumn: annual_income
+
+	column Home
+		dataType: string
+		lineageTag: c353e739-5276-4415-ac62-a54756299243
+		summarizeBy: none
+		sourceColumn: home_ownership
+
+	column Status
+		dataType: string
+		lineageTag: a5b677dd-da2a-47ed-bb8a-3637e381ab1b
+		summarizeBy: none
+		sourceColumn: loan_status
+
+	column 'Credit score band'
+		dataType: string
+		lineageTag: 6e92ef4b-bd0d-4208-8e3f-fe9a34d7e8dd
+		summarizeBy: none
+		sourceColumn: fico_band_label
+		sortByColumn: 'Credit score order'
+
+	column 'Credit score order'
+		dataType: string
+		isHidden
+		lineageTag: 9855e49e-612f-41fb-a430-6bca76fd318d
+		summarizeBy: none
+		sourceColumn: fico_band
+
+	column 'Debt-to-income band'
+		dataType: string
+		lineageTag: df9e2699-fc17-4bd4-a6f3-dd153acc3be2
+		summarizeBy: none
+		sourceColumn: dti_band_label
+		sortByColumn: 'Debt-to-income order'
+
+	column 'Debt-to-income order'
+		dataType: string
+		isHidden
+		lineageTag: dc86dec1-f186-451c-95e7-d39af7ed8322
+		summarizeBy: none
+		sourceColumn: dti_band
+
+	column 'Income band'
+		dataType: string
+		lineageTag: f7c9733b-5716-44fe-a1b9-dea1a0d3e0e0
+		summarizeBy: none
+		sourceColumn: income_band_label
+		sortByColumn: 'Income order'
+
+	column 'Income order'
+		dataType: string
+		isHidden
+		lineageTag: 4b4bddb0-b825-4d4a-9ed1-b5b8458f17f0
+		summarizeBy: none
+		sourceColumn: income_band
+
+	/// Chance of default by grade, credit score and debt-to-income, from 2012 to 2014 loans
+	column 'Risk level'
+		dataType: string
+		lineageTag: 7a75aa59-5f9f-4cf7-9be8-1b3ac6ac2357
+		summarizeBy: none
+		sourceColumn: risk_level_label
+		sortByColumn: 'Risk level order'
+
+	column 'Risk level order'
+		dataType: string
+		isHidden
+		lineageTag: 17552569-cd2a-4803-868b-e9eaeba6fd1e
+		summarizeBy: none
+		sourceColumn: risk_level
+
+	column Defaulted
+		dataType: boolean
+		lineageTag: 668a2fdf-5c99-44af-9615-1b6d44a8a6f4
+		summarizeBy: none
+		sourceColumn: default_flag
+
+	column 'Outcome unknown'
+		dataType: boolean
+		lineageTag: 893dace2-7dd0-4cff-9449-8b7c9df639e9
+		summarizeBy: none
+		sourceColumn: censored_flag
+
+	/// Months from issue to the first missed payment
+	column 'Default month'
+		dataType: int64
+		lineageTag: cc72e6f7-1521-42c5-ae5c-fdbf9c58b39e
+		summarizeBy: none
+		sourceColumn: time_to_default_months
+
+	column 'Interest received'
+		dataType: double
+		formatString: \$#,0
+		lineageTag: c39b6dc9-c474-4ffa-bdd7-30add9080490
+		summarizeBy: sum
+		sourceColumn: total_rec_int
+
+	column 'Principal lost ($)'
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 58568f15-7fb3-4141-aaed-0b474fe6556b
+		summarizeBy: sum
+		sourceColumn: realised_loss
+
+	partition Loans = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(MartsFolder & "\fact_loans.parquet")),
+				    Label = (text) => if text <> null and Text.Contains(text, ". ") then Text.AfterDelimiter(text, ". ") else text,
+				    Label1 = Table.AddColumn(Source, "fico_band_label", each Label([fico_band]), type text),
+				    Label2 = Table.AddColumn(Label1, "dti_band_label", each Label([dti_band]), type text),
+				    Label3 = Table.AddColumn(Label2, "income_band_label", each Label([income_band]), type text),
+				    Labelled = Table.AddColumn(Label3, "risk_level_label", each Label([risk_level]), type text),
+				    Columns = Table.SelectColumns(Labelled, {"loan_id", "issue_month", "sub_grade", "state_code", "purpose", "funded_amnt", "int_rate", "fico_score", "dti", "annual_income", "home_ownership", "loan_status", "fico_band_label", "fico_band", "dti_band_label", "dti_band", "income_band_label", "income_band", "risk_level_label", "risk_level", "default_flag", "censored_flag", "time_to_default_months", "total_rec_int", "realised_loss"})
+				in
+				    Columns
+
+	annotation PBI_ResultType = Table
+

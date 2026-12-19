@@ -1,0 +1,4 @@
+# Files Power BI keeps on this PC: a copy of the data, and window settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json

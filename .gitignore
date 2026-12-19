@@ -1,0 +1,29 @@
+# Data stays out of Git; src/download.py fetches it
+data/raw/*
+data/external/*
+data/interim/*
+data/processed/*
+!data/*/.gitkeep
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.csv.gz
+
+# Planning and process notes
+PLAN*.md
+docs/decision_log.md
+docs/assumption_checks.md
+src/assumption_checks.py
+requirements-extra.txt
+CLAUDE.md
+.claude/
+
+# Secrets
+.kaggle/
+kaggle.json
+.env
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/

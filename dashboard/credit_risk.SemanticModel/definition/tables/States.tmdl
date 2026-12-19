@@ -1,0 +1,47 @@
+table States
+	lineageTag: ecd7ba1d-0964-495b-995e-3bd984d8e88a
+
+	column 'State code'
+		dataType: string
+		isKey
+		lineageTag: a3ec50e0-7f7c-4790-a0f5-311636bfaa62
+		summarizeBy: none
+		sourceColumn: state_code
+
+	column State
+		dataType: string
+		lineageTag: 3bedd1d2-98c3-42f1-9de4-10f15b8eeb04
+		summarizeBy: none
+		sourceColumn: state_name
+
+	column Region
+		dataType: string
+		lineageTag: 04b441ab-4f30-4606-891e-da7b96a25856
+		summarizeBy: none
+		sourceColumn: region
+
+	column 'Tile row'
+		dataType: int64
+		isHidden
+		lineageTag: 03c75b2f-affe-4bb8-85f2-c0da8426324b
+		summarizeBy: none
+		sourceColumn: tile_row
+
+	column 'Tile column'
+		dataType: int64
+		isHidden
+		lineageTag: 43ddce8e-4a0f-42e4-9524-80fbf8376eb1
+		summarizeBy: none
+		sourceColumn: tile_column
+
+	partition States = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(MartsFolder & "\dim_state.parquet")),
+				    Columns = Table.SelectColumns(Source, {"state_code", "state_name", "region", "tile_row", "tile_column"})
+				in
+				    Columns
+
+	annotation PBI_ResultType = Table
+

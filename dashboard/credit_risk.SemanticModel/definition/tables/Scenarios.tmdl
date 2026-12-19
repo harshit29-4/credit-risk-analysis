@@ -1,0 +1,57 @@
+/// Expected loss of the 2015 loans, as estimated and with 25% and 50% more defaults
+table Scenarios
+	lineageTag: fd3377a0-db38-4669-925c-af7b4162db69
+
+	column 'Split by'
+		dataType: string
+		lineageTag: a9046d79-a7b7-4948-89bc-a942f45548bb
+		summarizeBy: none
+		sourceColumn: dimension
+
+	column Segment
+		dataType: string
+		lineageTag: b9faab8f-637e-452f-927f-7c23d313d6de
+		summarizeBy: none
+		sourceColumn: segment
+
+	column Scenario
+		dataType: string
+		lineageTag: 99e07027-672e-4a5d-9dfe-bf99f6c5a173
+		summarizeBy: none
+		sourceColumn: scenario
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 5f97d1ee-5a4a-4e58-b378-76c3a12760b8
+		summarizeBy: none
+		sourceColumn: place
+
+	column 'Expected loss ($)'
+		dataType: double
+		isHidden
+		formatString: \$#,0
+		lineageTag: 0209d49f-8351-4712-a15a-cbe4b1db8d93
+		summarizeBy: sum
+		sourceColumn: expected_loss
+
+	column 'Actual loss ($)'
+		dataType: double
+		isHidden
+		formatString: \$#,0
+		lineageTag: 2eff046d-7c42-4dcb-b189-96771307224a
+		summarizeBy: sum
+		sourceColumn: actual_loss
+
+	partition Scenarios = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(MartsFolder & "\scenario_losses.parquet")),
+				    Columns = Table.SelectColumns(Source, {"dimension", "segment", "scenario", "place", "expected_loss", "actual_loss"})
+				in
+				    Columns
+
+	annotation PBI_ResultType = Table
+

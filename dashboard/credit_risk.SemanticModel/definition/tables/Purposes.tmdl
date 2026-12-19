@@ -1,0 +1,28 @@
+table Purposes
+	lineageTag: c876794c-deca-4e61-952d-4a5b2a065ea4
+
+	column 'Purpose key'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 2d13bd33-4213-4ee9-95c6-3ecac9ef4216
+		summarizeBy: none
+		sourceColumn: purpose
+
+	column Purpose
+		dataType: string
+		lineageTag: e485781d-93fd-47b0-b71a-5472fc77463c
+		summarizeBy: none
+		sourceColumn: purpose_name
+
+	partition Purposes = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(MartsFolder & "\dim_purpose.parquet")),
+				    Columns = Table.SelectColumns(Source, {"purpose", "purpose_name"})
+				in
+				    Columns
+
+	annotation PBI_ResultType = Table
+

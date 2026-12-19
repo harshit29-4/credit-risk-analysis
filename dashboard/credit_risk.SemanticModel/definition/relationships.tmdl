@@ -1,0 +1,16 @@
+relationship Loans_Dates
+	fromColumn: Loans.'Issue month'
+	toColumn: Dates.Month
+
+relationship Loans_Grades
+	fromColumn: Loans.'Sub-grade key'
+	toColumn: Grades.Sub-grade
+
+relationship Loans_States
+	fromColumn: Loans.'State key'
+	toColumn: States.'State code'
+
+relationship Loans_Purposes
+	fromColumn: Loans.'Purpose key'
+	toColumn: Purposes.'Purpose key'
+

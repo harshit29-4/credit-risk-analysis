@@ -1,0 +1,35 @@
+table 'Row counts'
+	lineageTag: 1df4566f-4314-4916-86bf-c826d4e9371b
+
+	column Place
+		dataType: int64
+		isHidden
+		lineageTag: 8097b53c-8799-44da-b2f7-83ee6e92eaa9
+		summarizeBy: none
+		sourceColumn: place
+
+	column Step
+		dataType: string
+		lineageTag: fa5e733a-dbb5-4131-884b-cae30bbe3236
+		summarizeBy: none
+		sourceColumn: step
+		sortByColumn: Place
+
+	column 'Number of loans'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8092a243-816f-445b-9e73-73fe78843d68
+		summarizeBy: sum
+		sourceColumn: loans
+
+	partition 'Row counts' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(MartsFolder & "\dashboard_row_counts.parquet")),
+				    Columns = Table.SelectColumns(Source, {"place", "step", "loans"})
+				in
+				    Columns
+
+	annotation PBI_ResultType = Table
+

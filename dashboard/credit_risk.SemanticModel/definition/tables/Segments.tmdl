@@ -1,0 +1,89 @@
+/// Groups of borrowers and loans, with the shortlist of 3 to investigate
+table Segments
+	lineageTag: b4a8bae9-91b7-425d-9b2c-46fc7eb05b2f
+
+	column Group
+		dataType: string
+		lineageTag: ebdf6db7-5bda-4192-bf71-b30ef5486c66
+		summarizeBy: none
+		sourceColumn: group_name
+
+	column Factor
+		dataType: string
+		lineageTag: 72964357-7e5f-4c6a-b46a-ea02e530c1e7
+		summarizeBy: none
+		sourceColumn: factor
+
+	column 'Loans in group'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0ac13515-b2cf-4d59-b93f-6efbf21a0406
+		summarizeBy: sum
+		sourceColumn: resolved
+
+	column 'Defaults in group'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3a2d7e8c-2bc9-4a0c-909a-1216931baae9
+		summarizeBy: sum
+		sourceColumn: defaults
+
+	column '95% range, low'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: aeee4882-d117-4220-acb0-7ba7a167beb0
+		summarizeBy: none
+		sourceColumn: ci_low
+
+	column '95% range, high'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 238dbf55-5f5c-4bc6-ad32-dd233f0bf796
+		summarizeBy: none
+		sourceColumn: ci_high
+
+	column 'Share of loans'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d5920247-64b2-460e-9868-6db07c04e55a
+		summarizeBy: none
+		sourceColumn: loan_share
+
+	column 'Share of defaults'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8554e4f5-98de-4005-9bca-b19d0f30b394
+		summarizeBy: none
+		sourceColumn: default_share
+
+	/// Defaults above what the group would have at the portfolio average rate
+	column 'Extra defaults'
+		dataType: double
+		formatString: #,0
+		lineageTag: 8a4dcb0d-7bb9-40c0-9852-2a48ea04d1c4
+		summarizeBy: none
+		sourceColumn: excess_defaults
+
+	column Rank
+		dataType: int64
+		lineageTag: 93861b6c-608e-48aa-b223-fba08e659a7b
+		summarizeBy: none
+		sourceColumn: shortlist_place
+
+	column Status
+		dataType: string
+		lineageTag: 97c9ea4e-7cc3-496d-b7b7-12b22128ea77
+		summarizeBy: none
+		sourceColumn: status
+
+	partition Segments = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(MartsFolder & "\dashboard_segments.parquet")),
+				    Columns = Table.SelectColumns(Source, {"group_name", "factor", "resolved", "defaults", "ci_low", "ci_high", "loan_share", "default_share", "excess_defaults", "shortlist_place", "status"})
+				in
+				    Columns
+
+	annotation PBI_ResultType = Table
+

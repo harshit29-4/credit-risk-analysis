@@ -1,0 +1,152 @@
+name,tag,risk_driver,sensitive,type,missing_pct,availability,definition,reason
+id,identifier,no,,number,0.0,all years,LendingClub's number for the loan,Identifier
+member_id,identifier,no,,unknown,100.0,empty in scope,LendingClub's number for the borrower,Identifier; blank in this file
+loan_amnt,origination,yes,,number,0.0,all years,Amount the borrower asked for after any reduction by LendingClub,
+funded_amnt,origination,no,,number,0.0,all years,Amount lent,Same as loan_amnt for all but 23 loans; used for EAD
+funded_amnt_inv,origination,no,,number,0.0,all years,Part of the loan funded by investors,Describes funding rather than the borrower
+term,constant,no,,text,0.0,all years; one value,Number of monthly payments,Always 36 in scope; used to set the scope
+int_rate,origination,priced,,number,0.0,all years,Interest rate on the loan,Set by LendingClub from its own risk view
+installment,origination,priced,,number,0.0,all years,Monthly payment,Calculated from the interest rate so it carries LendingClub's risk view
+grade,origination,priced,,text,0.0,all years,LendingClub's risk grade from A to G,LendingClub's own risk score
+sub_grade,origination,priced,,text,0.0,all years,LendingClub's finer risk grade from A1 to G5,LendingClub's own risk score
+emp_title,text,no,yes,text,6.7,all years,Job title typed by the borrower (employer name before late September 2013),Free text; can reveal personal details; meaning changed in 2013
+emp_length,origination,yes,,text,6.0,all years,Years in current employment in bands from under 1 to 10 or more,
+home_ownership,origination,yes,,text,0.0,all years,Whether the borrower rents or owns or has a mortgage,
+annual_inc,origination,yes,,number,0.0,all years,Yearly income stated by the borrower,
+verification_status,origination,yes,,text,0.0,all years,Whether LendingClub verified the income or its source,LendingClub chose whom to verify so read its effect with care
+issue_d,origination,no,,month,0.0,all years,Month the loan was funded,Used for cohorts and the 2015 back-test
+loan_status,outcome,no,,text,0.0,all years,State of the loan at the data cut-off,This is the result being explained
+pymnt_plan,outcome,no,,text,0.0,all years; one value,Whether a payment plan is in place,Set after issue; one value in scope
+url,identifier,no,,text,0.0,all years,Web address of the loan listing,Identifier
+desc,text,no,yes,text,87.3,all years,Loan description typed by the borrower,Free text; can reveal personal details; mostly blank
+purpose,origination,yes,,text,0.0,all years,Reason for the loan chosen from a list,
+title,text,no,yes,text,0.0,all years,Loan title typed by the borrower,Free text; purpose holds the same information in clean form
+zip_code,origination,no,yes,text,0.0,all years,First three digits of the postal code,Can stand in for race or ethnicity
+addr_state,origination,no,yes,text,0.0,all years,State given in the application,Can stand in for protected groups; kept for descriptive analysis only
+dti,origination,yes,,number,0.0,all years,Monthly debt payments as a percentage of monthly income without mortgage or this loan,
+delinq_2yrs,origination,yes,,number,0.0,all years,Times 30 or more days late in the past 2 years,
+earliest_cr_line,origination,yes,,month,0.0,all years,Month the oldest credit line was opened,Use as length of credit history at issue
+fico_range_low,origination,yes,,number,0.0,all years,Lower end of the FICO band at issue,Use as the band midpoint
+fico_range_high,origination,no,,number,0.0,all years,Upper end of the FICO band at issue,Same information as fico_range_low
+inq_last_6mths,origination,yes,,number,0.0,all years,Credit inquiries in the past 6 months without auto and mortgage,
+mths_since_last_delinq,origination,yes,,number,50.5,partly empty Jan-Jun 2012,Months since the last late payment,Blank usually means never
+mths_since_last_record,origination,yes,,number,83.5,partly empty Jan-Jun 2012,Months since the last negative public record,Blank usually means never
+open_acc,origination,yes,,number,0.0,all years,Open credit lines,
+pub_rec,origination,yes,,number,0.0,all years,Negative public records,
+revol_bal,origination,yes,,number,0.0,all years,Total balance on revolving credit,
+revol_util,origination,yes,,number,0.1,all years,Percentage of available revolving credit in use,
+total_acc,origination,yes,,number,0.0,all years,All credit lines ever held,
+initial_list_status,origination,no,,text,0.0,all years,Whether the loan was first listed whole or in fractions,Describes how the loan was sold rather than the borrower
+out_prncp,outcome,no,,number,0.0,all years,Principal still owed,Changes after issue
+out_prncp_inv,outcome,no,,number,0.0,all years,Principal still owed to investors,Changes after issue
+total_pymnt,outcome,no,,number,0.0,all years,All payments received so far,Changes after issue
+total_pymnt_inv,outcome,no,,number,0.0,all years,Payments received so far on the investors' part,Changes after issue
+total_rec_prncp,outcome,no,,number,0.0,all years,Principal repaid so far,Changes after issue; used for EAD
+total_rec_int,outcome,no,,number,0.0,all years,Interest received so far,Changes after issue
+total_rec_late_fee,outcome,no,,number,0.0,all years,Late fees received so far,Changes after issue
+recoveries,outcome,no,,number,0.0,all years,Money recovered after charge-off before fees,Only exists after default; used for LGD
+collection_recovery_fee,outcome,no,,number,0.0,all years,Fee paid to collect after charge-off,Only exists after default; used for LGD
+last_pymnt_d,outcome,no,,month,0.1,all years,Month of the latest payment,Changes after issue; used for time to default
+last_pymnt_amnt,outcome,no,,number,0.0,all years,Amount of the latest payment,Changes after issue
+next_pymnt_d,outcome,no,,month,100.0,2015 only,Month the next payment is due,Only filled while a loan is open
+last_credit_pull_d,outcome,no,,month,0.0,all years,Latest month LendingClub checked the borrower's credit,Changes after issue
+last_fico_range_high,outcome,no,,number,0.0,all years,Upper end of the latest FICO band,Refreshed after issue and falls when a borrower defaults
+last_fico_range_low,outcome,no,,number,0.0,all years,Lower end of the latest FICO band,Refreshed after issue and falls when a borrower defaults
+collections_12_mths_ex_med,origination,yes,,number,0.0,all years,Non-medical collections in the past 12 months,
+mths_since_last_major_derog,origination,yes,,number,73.2,empty Jan-Jun 2012,Months since an account was 90 or more days late,Blank usually means never
+policy_code,constant,no,,number,0.0,all years; one value,Whether the loan is in LendingClub's public products,Always 1 in this file
+application_type,origination,no,,text,0.0,all years,Single or joint application,No joint loans before 2015; kept as a flag
+annual_inc_joint,origination,no,,number,100.0,2015 only,Combined yearly income of joint borrowers,No data before 2015
+dti_joint,origination,no,,number,100.0,2015 only,Debt-to-income ratio of joint borrowers,No data before 2015
+verification_status_joint,origination,no,,text,100.0,2015 only; one value,Whether joint income was verified,No data before 2015
+acc_now_delinq,origination,yes,,number,0.0,all years,Accounts late at the time of the credit check,
+tot_coll_amt,origination,yes,,number,3.8,empty Jan-Jun 2012,Total ever sent to collections,
+tot_cur_bal,origination,yes,,number,3.8,empty Jan-Jun 2012,Balance across all accounts,
+open_acc_6m,origination,no,,number,97.5,2015 only,Accounts opened in the past 6 months,No data before 2015
+open_act_il,origination,no,,number,97.5,2015 only,Active installment loans,No data before 2015
+open_il_12m,origination,no,,number,97.5,2015 only,Installment loans opened in the past 12 months,No data before 2015
+open_il_24m,origination,no,,number,97.5,2015 only,Installment loans opened in the past 24 months,No data before 2015
+mths_since_rcnt_il,origination,no,,number,97.5,2015 only,Months since the newest installment loan,No data before 2015
+total_bal_il,origination,no,,number,97.5,2015 only,Balance on installment loans,No data before 2015
+il_util,origination,no,,number,97.8,2015 only,Installment balance as a percentage of the original limit,No data before 2015
+open_rv_12m,origination,no,,number,97.5,2015 only,Revolving accounts opened in the past 12 months,No data before 2015
+open_rv_24m,origination,no,,number,97.5,2015 only,Revolving accounts opened in the past 24 months,No data before 2015
+max_bal_bc,origination,no,,number,97.5,2015 only,Highest balance on any revolving account,No data before 2015
+all_util,origination,no,,number,97.5,2015 only,Balance as a percentage of limits on all accounts,No data before 2015
+total_rev_hi_lim,origination,yes,,number,3.8,empty Jan-Jun 2012,Total limit on revolving accounts,
+inq_fi,origination,no,,number,97.5,2015 only,Inquiries by personal finance companies,No data before 2015
+total_cu_tl,origination,no,,number,97.5,2015 only,Number of finance accounts,No data before 2015
+inq_last_12m,origination,no,,number,97.5,2015 only,Credit inquiries in the past 12 months,No data before 2015
+acc_open_past_24mths,origination,yes,,number,1.0,partly empty Jan-Jun 2012,Accounts opened in the past 24 months,
+avg_cur_bal,origination,yes,,number,3.8,empty Jan-Jun 2012,Average balance per account,
+bc_open_to_buy,origination,yes,,number,2.0,partly empty Jan-Jun 2012,Unused credit on bank cards,
+bc_util,origination,yes,,number,2.1,partly empty Jan-Jun 2012,Bank card balance as a percentage of limits,
+chargeoff_within_12_mths,origination,yes,,number,0.0,all years,Charge-offs on other accounts in the past 12 months,Refers to the borrower's other accounts and not to this loan
+delinq_amnt,origination,yes,,number,0.0,all years,Amount overdue on late accounts at the credit check,
+mo_sin_old_il_acct,origination,yes,,number,7.4,empty Jan-Jun 2012,Months since the oldest installment loan was opened,Blank usually means no installment loan
+mo_sin_old_rev_tl_op,origination,yes,,number,3.8,empty Jan-Jun 2012,Months since the oldest revolving account was opened,
+mo_sin_rcnt_rev_tl_op,origination,yes,,number,3.8,empty Jan-Jun 2012,Months since the newest revolving account was opened,
+mo_sin_rcnt_tl,origination,yes,,number,3.8,empty Jan-Jun 2012,Months since the newest account was opened,
+mort_acc,origination,yes,,number,1.0,partly empty Jan-Jun 2012,Number of mortgages,
+mths_since_recent_bc,origination,yes,,number,1.9,partly empty Jan-Jun 2012,Months since the newest bank card was opened,
+mths_since_recent_bc_dlq,origination,yes,,number,75.3,empty Jan-Jun 2012,Months since the last late bank card payment,Blank usually means never
+mths_since_recent_inq,origination,yes,,number,11.7,partly empty Jan-Jun 2012,Months since the latest credit inquiry,Blank usually means no recent inquiry
+mths_since_recent_revol_delinq,origination,yes,,number,65.3,partly empty Jan-Jun 2012,Months since the last late revolving payment,Blank usually means never
+num_accts_ever_120_pd,origination,yes,,number,3.8,empty Jan-Jun 2012,Accounts ever 120 or more days late,
+num_actv_bc_tl,origination,yes,,number,3.8,empty Jan-Jun 2012,Active bank cards,
+num_actv_rev_tl,origination,yes,,number,3.8,empty Jan-Jun 2012,Active revolving accounts,
+num_bc_sats,origination,yes,,number,2.2,partly empty Jan-Jun 2012,Bank cards in good standing,
+num_bc_tl,origination,yes,,number,3.8,empty Jan-Jun 2012,Number of bank cards,
+num_il_tl,origination,yes,,number,3.8,empty Jan-Jun 2012,Number of installment loans,
+num_op_rev_tl,origination,yes,,number,3.8,empty Jan-Jun 2012,Open revolving accounts,
+num_rev_accts,origination,yes,,number,3.8,empty Jan-Jun 2012,Number of revolving accounts,
+num_rev_tl_bal_gt_0,origination,yes,,number,3.8,empty Jan-Jun 2012,Revolving accounts with a balance,
+num_sats,origination,yes,,number,2.2,partly empty Jan-Jun 2012,Accounts in good standing,
+num_tl_120dpd_2m,origination,yes,,number,7.4,empty Jan-Jun 2012,Accounts 120 days late at the credit check,
+num_tl_30dpd,origination,yes,,number,3.8,empty Jan-Jun 2012,Accounts 30 days late at the credit check,
+num_tl_90g_dpd_24m,origination,yes,,number,3.8,empty Jan-Jun 2012,Accounts 90 or more days late in the past 24 months,
+num_tl_op_past_12m,origination,yes,,number,3.8,empty Jan-Jun 2012,Accounts opened in the past 12 months,
+pct_tl_nvr_dlq,origination,yes,,number,3.8,empty Jan-Jun 2012,Percentage of accounts never late,
+percent_bc_gt_75,origination,yes,,number,2.1,partly empty Jan-Jun 2012,Percentage of bank cards above 75% of their limit,
+pub_rec_bankruptcies,origination,yes,,number,0.0,all years,Bankruptcies on public record,
+tax_liens,origination,yes,,number,0.0,all years,Number of tax liens,
+tot_hi_cred_lim,origination,yes,,number,3.8,empty Jan-Jun 2012,Total credit limit across all accounts,
+total_bal_ex_mort,origination,yes,,number,1.0,partly empty Jan-Jun 2012,Total balance without mortgages,
+total_bc_limit,origination,yes,,number,1.0,partly empty Jan-Jun 2012,Total bank card limit,
+total_il_high_credit_limit,origination,yes,,number,3.8,empty Jan-Jun 2012,Total original amount of installment loans,
+revol_bal_joint,origination,no,,unknown,100.0,empty in scope,Combined revolving balance of joint borrowers,No data in scope
+sec_app_fico_range_low,origination,no,,unknown,100.0,empty in scope,Lower end of the second applicant's FICO band,No data in scope
+sec_app_fico_range_high,origination,no,,unknown,100.0,empty in scope,Upper end of the second applicant's FICO band,No data in scope
+sec_app_earliest_cr_line,origination,no,,unknown,100.0,empty in scope,Second applicant's oldest credit line,No data in scope
+sec_app_inq_last_6mths,origination,no,,unknown,100.0,empty in scope,Second applicant's inquiries in the past 6 months,No data in scope
+sec_app_mort_acc,origination,no,,unknown,100.0,empty in scope,Second applicant's mortgages,No data in scope
+sec_app_open_acc,origination,no,,unknown,100.0,empty in scope,Second applicant's open accounts,No data in scope
+sec_app_revol_util,origination,no,,unknown,100.0,empty in scope,Second applicant's use of revolving credit,No data in scope
+sec_app_open_act_il,origination,no,,unknown,100.0,empty in scope,Second applicant's active installment loans,No data in scope
+sec_app_num_rev_accts,origination,no,,unknown,100.0,empty in scope,Second applicant's revolving accounts,No data in scope
+sec_app_chargeoff_within_12_mths,origination,no,,unknown,100.0,empty in scope,Second applicant's charge-offs in the past 12 months,No data in scope
+sec_app_collections_12_mths_ex_med,origination,no,,unknown,100.0,empty in scope,Second applicant's non-medical collections in the past 12 months,No data in scope
+sec_app_mths_since_last_major_derog,origination,no,,unknown,100.0,empty in scope,Months since the second applicant was 90 or more days late,No data in scope
+hardship_flag,outcome,no,,text,0.0,all years; one value,Whether the borrower is on a hardship plan,Set after issue; one value in scope
+hardship_type,outcome,no,,text,99.8,all years; one value,Kind of hardship plan,Only exists after trouble starts
+hardship_reason,outcome,no,,text,99.8,all years,Why the hardship plan was offered,Only exists after trouble starts
+hardship_status,outcome,no,,text,99.8,all years,State of the hardship plan,Only exists after trouble starts
+deferral_term,outcome,no,,number,99.8,all years; one value,Months of reduced payments under the plan,Only exists after trouble starts
+hardship_amount,outcome,no,,number,99.8,all years,Monthly interest payment under the plan,Only exists after trouble starts
+hardship_start_date,outcome,no,,month,99.8,all years,Start of the hardship plan,Only exists after trouble starts
+hardship_end_date,outcome,no,,month,99.8,all years,End of the hardship plan,Only exists after trouble starts
+payment_plan_start_date,outcome,no,,month,99.8,all years,Date of the first payment under the plan,Only exists after trouble starts
+hardship_length,outcome,no,,number,99.8,all years; one value,Length of the hardship plan in months,Only exists after trouble starts
+hardship_dpd,outcome,no,,number,99.8,all years,Days late when the plan started,Only exists after trouble starts
+hardship_loan_status,outcome,no,,text,99.8,all years,Loan status when the plan started,Only exists after trouble starts
+orig_projected_additional_accrued_interest,outcome,no,,number,99.8,all years,Extra interest expected because of the plan,Only exists after trouble starts
+hardship_payoff_balance_amount,outcome,no,,number,99.8,all years,Balance owed when the plan started,Only exists after trouble starts
+hardship_last_payment_amount,outcome,no,,number,99.8,all years,Latest payment when the plan started,Only exists after trouble starts
+disbursement_method,constant,no,,text,0.0,all years; one value,How the loan money was paid out,Always Cash in scope
+debt_settlement_flag,outcome,no,,text,0.0,all years,Whether a charged-off borrower is using a debt settlement company,Only set after charge-off
+debt_settlement_flag_date,outcome,no,,month,98.4,all years,Date the settlement flag was last set,Only set after charge-off
+settlement_status,outcome,no,,text,98.4,all years,State of the settlement plan,Only set after charge-off
+settlement_date,outcome,no,,month,98.4,all years,Date the settlement was agreed,Only set after charge-off
+settlement_amount,outcome,no,,number,98.4,all years,Amount agreed in the settlement,Only set after charge-off
+settlement_percentage,outcome,no,,number,98.4,all years,Settlement as a percentage of the balance owed,Only set after charge-off
+settlement_term,outcome,no,,number,98.4,all years,Length of the settlement plan in months,Only set after charge-off

@@ -1,0 +1,49 @@
+/// Issue months of the loans in scope
+table Dates
+	lineageTag: 57e40329-d2aa-43de-8626-b196784ae1f4
+
+	column Month
+		dataType: dateTime
+		isKey
+		formatString: mmm yyyy
+		lineageTag: 19fc9854-4f8f-40c9-8ca7-3bb75a60907f
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c3b4db94-a7b9-41cd-a7db-8e80b5c4a6fb
+		summarizeBy: none
+		sourceColumn: year
+
+	column Quarter
+		dataType: string
+		lineageTag: 3c4e3b6c-7ba7-42e0-8b96-46772647208c
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+	column 'Quarter start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: d4762b38-8d49-4068-b531-95c7bb318271
+		summarizeBy: none
+		sourceColumn: quarter_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dates = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(MartsFolder & "\dim_date.parquet")),
+				    Kept = Table.SelectRows(Source, each [year] >= 2012 and [year] <= 2015),
+				    WithQuarter = Table.AddColumn(Kept, "quarter_start", each Date.StartOfQuarter([month]), type date),
+				    Columns = Table.SelectColumns(WithQuarter, {"month", "year", "year_quarter", "quarter_start"})
+				in
+				    Columns
+
+	annotation PBI_ResultType = Table
+

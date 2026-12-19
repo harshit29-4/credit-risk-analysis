@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Credit risk analysis: summary</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0 }
+* { box-sizing: border-box }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1b1b1b; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+section { width: 13.333in; height: 7.5in; padding: .6in .75in .5in; page-break-after: always; position: relative; overflow: hidden }
+section:last-child { page-break-after: auto }
+h1 { font-size: 31pt; line-height: 1.2; margin: 0 0 .28in; color: #0c3b7c; font-weight: 600 }
+p, li, td, th { font-size: 17pt; line-height: 1.42 }
+p { margin: 0 0 .17in } ul, ol { margin: 0; padding-left: .3in } li { margin-bottom: .14in }
+.two { display: grid; grid-template-columns: 7.3in 1fr; gap: .45in; align-items: start }
+.two img { width: 100% }
+.big { white-space: nowrap; font-size: 38pt; font-weight: 600; color: #c2410c; line-height: 1.1; margin: 0 }
+.cap { font-size: 15pt; color: #444; margin: .03in 0 .26in }
+.title { background: #0c3b7c; color: #fff; padding-top: 2.1in }
+.title h1 { color: #fff; font-size: 42pt; max-width: 11in } .title p { font-size: 20pt; color: #dbe6f6 }
+table { border-collapse: collapse; width: 100% } th, td { text-align: left; padding: .1in .14in; border-bottom: 1px solid #d5dae1; vertical-align: top }
+th { color: #555; font-weight: 600 } td.n, th.n { text-align: right; white-space: nowrap }
+.foot { position: absolute; left: .75in; bottom: .32in; font-size: 11.5pt; color: #666; margin: 0 }
+</style></head><body>
+
+<section class="title"><h1>Which borrowers drive our loan losses, and what should we change?</h1>
+<p>589,635 LendingClub loans of 36 months, issued 2012 to 2015 and followed to March 2019.</p>
+<p>Harshit · Data analyst portfolio project · SQL, Python, Power BI</p></section>
+
+<section><h1>The same grade became a riskier loan</h1>
+<div class="two"><img src="figures/05_grade_drift.png" alt="Default rate by grade and issue year">
+<div><p class="big">23.3% → 32.8%</p><p class="cap">Grade E default rate, 2013 and 2015 loans</p>
+<ul><li>Every grade got riskier after 2013.</li><li>The mix of grades does not explain it.</li><li>The weakest grades moved most.</li></ul></div></div></section>
+
+<section><h1>Prices fell while risk rose</h1>
+<div class="two"><img src="figures/06_margin_by_grade.png" alt="Interest minus losses by grade, 2013 and 2015">
+<div><p class="big">12.1% → 1.6%</p><p class="cap">Grade E interest minus losses, as a share of money lent</p>
+<ul><li>The average grade E rate fell from 21.6% to 19.1%.</li><li>At 2013 margins, grades D and E from 2015 would have left about $43 million more.</li></ul></div></div>
+<p class="foot">Before fees and funding costs.</p></section>
+
+<section><h1>Three overlapping groups hold many of the defaults</h1>
+<div class="two"><img src="figures/22_rate_vs_count.png" alt="Default rate against number of defaults, by group">
+<div><p class="big">38% of defaults</p><p class="cap">come from the 27% of loans that match two or more groups</p>
+<ul><li>Credit score 660 to 679</li><li>Renters</li><li>Income under $40,000</li></ul>
+<p>In none of the groups: 9.4% default. In all three: 23.5%.</p></div></div>
+<p class="foot">Associations, not causes.</p></section>
+
+<section><h1>Past default rates rank borrowers well, but go out of date</h1>
+<div class="two"><img src="figures/25_backtest_by_grade.png" alt="Predicted and observed default rate of 2015 loans by grade">
+<div><p class="big">13.2% vs 14.9%</p><p class="cap">Predicted and actual default rate, 2015 loans</p>
+<ul><li>The miss was largest in the weak grades.</li><li>After a correction for each grade, expected losses were within 5.3% of the real total.</li><li>Defaults by month 12 already showed the rise: 4.7% against 3.8% for 2013 loans.</li></ul></div></div></section>
+
+<section><h1>A blanket cut-off would have cost more than it saved</h1>
+<table><tr><th>If the lender had…</th><th class="n">Loans declined</th><th class="n">Loss avoided</th><th class="n">Interest given up</th><th class="n">Net</th></tr>
+<tr><td>accepted grades A to E only</td><td class="n">0.8%</td><td class="n">$10M</td><td class="n">$13M</td><td class="n">-$2M</td></tr>
+<tr><td>accepted grades A to D only</td><td class="n">4.2%</td><td class="n">$54M</td><td class="n">$70M</td><td class="n">-$16M</td></tr>
+<tr><td>limited debt-to-income to 30%</td><td class="n">8.2%</td><td class="n">$58M</td><td class="n">$96M</td><td class="n">-$38M</td></tr>
+<tr><td>done both (grades A to D, debt-to-income to 30%)</td><td class="n">11.8%</td><td class="n">$103M</td><td class="n">$156M</td><td class="n">-$53M</td></tr>
+<tr><td>declined everyone in two or more of the three groups</td><td class="n">27.2%</td><td class="n">$159M</td><td class="n">$262M</td><td class="n">-$103M</td></tr></table>
+<p style="margin-top:.3in">Most borrowers repaid, so strict limits also turn away a lot of interest.</p>
+<p class="foot">A replay of past loans, not a forecast. Before fees, funding costs and returns on money lent elsewhere.</p></section>
+
+<section><h1>What to change</h1>
+<table><tr><th style="width:2.2in">Who</th><th>Action</th><th>Check next</th></tr>
+<tr><td><b>Pricing</b></td><td>Raise rates on grades D and E. Pause F and G at current prices.</td><td>Do borrowers accept, and do defaults rise?</td></tr>
+<tr><td><b>Credit policy</b></td><td>Review loan size and price for borrowers in two or more of the three groups.</td><td>Do smaller loans lower losses? Is the rule fair?</td></tr>
+<tr><td><b>Portfolio risk</b></td><td>Track defaults by month 12, and correct risk rates by grade every quarter.</td><td>How much drift should trigger a review?</td></tr></table>
+<p style="margin-top:.35in"><b>Limits:</b> approved loans only, associations rather than causes, and no recession in the period. The actions are judgements that need a test.</p></section>
+</body></html>

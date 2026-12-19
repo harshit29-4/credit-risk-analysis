@@ -1,0 +1,320 @@
+table Metrics
+	lineageTag: d76d3e30-95a5-4c02-b2b6-2970cfac7b59
+
+	/// Number of loans
+	measure 'Loans Count' = COUNTROWS(Loans)
+		formatString: #,0
+		lineageTag: a07369aa-0a96-43e8-8b88-65e2c0d0fb26
+
+	/// Dollars lent
+	measure 'Amount Lent' = SUM(Loans[Amount])
+		formatString: \$#,0
+		lineageTag: 5135dd1d-9a17-4a93-996c-0f16074d2984
+
+	/// Loans that were paid or defaulted. 147 loans were still open in March 2019
+	measure 'Loans With Known Outcome' = CALCULATE(COUNTROWS(Loans), KEEPFILTERS(Loans[Outcome unknown] = FALSE()))
+		formatString: #,0
+		lineageTag: 32dd5e4e-a9f9-44da-81fe-1e4756f7bcc9
+
+	/// Loans charged off or in default
+	measure Defaults = CALCULATE(COUNTROWS(Loans), KEEPFILTERS(Loans[Defaulted] = TRUE()))
+		formatString: #,0
+		lineageTag: 3ff806fb-898f-4a5b-bbfa-8104605a8247
+
+	/// Defaults divided by loans with a known outcome, over the whole life of the loan
+	measure 'Default Rate' = DIVIDE([Defaults], [Loans With Known Outcome])
+		formatString: 0.0%
+		lineageTag: 6d6da394-2aea-4202-83fd-997c01c6bd1d
+
+	/// Still owed at default, minus what was recovered after collection fees
+	measure 'Principal Lost' = SUM(Loans[Principal lost ($)])
+		formatString: \$#,0
+		lineageTag: 4002e298-4cb0-4431-8462-78ea637d12a6
+
+	/// Dollars lent on loans that were paid or defaulted
+	measure 'Lent With Known Outcome' = CALCULATE(SUM(Loans[Amount]), KEEPFILTERS(Loans[Outcome unknown] = FALSE()))
+		formatString: \$#,0
+		lineageTag: f50a46d8-522c-4dac-bb39-d754a7d75f70
+
+	/// Principal lost divided by dollars lent, on loans with a known outcome
+	measure 'Loss Rate' = DIVIDE([Principal Lost], [Lent With Known Outcome])
+		formatString: 0.0%
+		lineageTag: 936ff9b0-cae3-4879-8843-b4500cb99b1e
+
+	/// Interest received minus principal lost, as a share of dollars lent. Before fees, funding costs and the time value of money
+	measure 'Interest Minus Losses' =
+			DIVIDE(
+				CALCULATE(SUM(Loans[Interest received]), KEEPFILTERS(Loans[Outcome unknown] = FALSE())) - [Principal Lost],
+				[Lent With Known Outcome]
+			)
+		formatString: 0.0%
+		lineageTag: 0000d33b-4791-4305-b395-d7ca60531d88
+
+	/// Share of all dollars lent
+	measure 'Share of Money Lent' = DIVIDE([Amount Lent], CALCULATE([Amount Lent], ALLSELECTED(Grades)))
+		formatString: 0%
+		lineageTag: d894ee41-fa0f-4644-be7f-089b94ae9454
+
+	/// Share of all principal lost
+	measure 'Share of Losses' = DIVIDE([Principal Lost], CALCULATE([Principal Lost], ALLSELECTED(Grades)))
+		formatString: 0%
+		lineageTag: 4a4f8a1f-f37f-4df2-a02c-36c13dac553b
+
+	/// Share of all principal lost on grade C and D loans
+	measure 'Share of Losses, Grades C and D' = DIVIDE(CALCULATE([Principal Lost], Grades[Grade] IN {"C", "D"}), [Principal Lost])
+		formatString: 0%
+		lineageTag: ccbd535a-c56b-421b-b7f3-1f97adde734f
+
+	/// Default rate of grade E loans issued in 2015
+	measure 'Default Rate, Grade E 2015' = CALCULATE([Default Rate], Grades[Grade] = "E", Dates[Year] = 2015)
+		formatString: 0.0%
+		lineageTag: 799235b1-588c-44ca-b293-1e0e3d1c13e5
+
+	/// Loans defaulted up to this age, divided by all loans issued
+	measure 'Share Defaulted by Age' =
+			VAR Age = MAX('Loan age'[Months since issue])
+			RETURN
+				DIVIDE(
+					CALCULATE([Defaults], KEEPFILTERS(Loans[Default month] <= Age)) + 0,
+					[Loans Count]
+				)
+		formatString: 0.0%
+		lineageTag: 7fe2349b-8021-448c-8505-5a144810254f
+
+	/// Expected loss of the 2015 loans: chance of default x share still owed x share not recovered x dollars lent
+	measure 'Expected Loss' = CALCULATE(SUM(Scenarios[Expected loss ($)]), KEEPFILTERS(Scenarios[Split by] = "All"))
+		formatString: \$#,0
+		lineageTag: 8ebd34a2-e0b9-4d5b-b983-eb931ec77a0c
+
+	/// Expected loss of the 2015 loans, before any stress
+	measure 'Expected Loss, 2015 Loans' = CALCULATE([Expected Loss], Scenarios[Scenario] = "Baseline")
+		formatString: \$#,0
+		lineageTag: 953bd649-2be3-44dd-9635-eb2c07577ca6
+
+	/// Default rate of the group
+	measure 'Group Default Rate' = DIVIDE(SUM(Segments[Defaults in group]), SUM(Segments[Loans in group]))
+		formatString: 0.0%
+		lineageTag: 859421d4-c73e-4cf1-962b-480223c944d6
+
+	/// Number of defaults in the group
+	measure 'Group Defaults' = SUM(Segments[Defaults in group])
+		formatString: #,0
+		lineageTag: b504ba34-6988-46d1-9827-c905c4eedef8
+
+	/// State code and default rate. Only the code under 500 loans
+	measure 'State Label' =
+			VAR Code = SELECTEDVALUE(States[State code])
+			RETURN
+				IF(
+					[Loans With Known Outcome] < 500,
+					Code,
+					Code & UNICHAR(10) & FORMAT([Default Rate] * 100, "0.0")
+				)
+		lineageTag: fc4f5ee9-0631-410b-b29d-56657f0d4717
+
+	/// Darker blue means a higher default rate
+	measure 'State Colour' =
+			VAR Rate = [Default Rate]
+			RETURN
+				SWITCH(
+					TRUE(),
+					ISBLANK(SELECTEDVALUE(States[State code])), "#FFFFFF",
+					[Loans With Known Outcome] < 500, "#EFEFEF",
+					Rate < 0.12, "#CCE3FD",
+					Rate < 0.135, "#9DC8F7",
+					Rate < 0.15, "#519CED",
+					Rate < 0.165, "#2370CD",
+					"#0E3D7E"
+				)
+		lineageTag: af513aad-329d-48ad-89cc-95baae12bd6a
+
+	measure 'State Text Colour' = IF([Loans With Known Outcome] >= 500 && [Default Rate] >= 0.15, "#FFFFFF", "#191919")
+		lineageTag: d267568d-6fbf-417d-af7e-4f6d1f6d4aba
+
+	/// The grade slider: 1 is A, 7 is G
+	measure 'Worst Grade Rank' = SELECTEDVALUE('Worst grade'[Worst grade accepted], 7)
+		formatString: 0
+		lineageTag: e5e58ed1-e923-4446-8ad7-6b6b9c1c6629
+
+	/// The debt-to-income slider. 40 means no limit
+	measure 'DTI Limit' = SELECTEDVALUE('Highest DTI'[Highest debt-to-income accepted], 40)
+		formatString: 0
+		lineageTag: c124815a-46a9-4484-b17e-20ffb430799a
+
+	/// Loans outside the limits on the sliders
+	measure 'Declined Loans' =
+			VAR WorstGrade = [Worst Grade Rank]
+			VAR DtiLimit = [DTI Limit]
+			RETURN
+				CALCULATE(
+					[Loans Count],
+					KEEPFILTERS(
+						FILTER(
+							SUMMARIZE(Loans, Grades[Grade rank], Loans[Debt-to-income]),
+							Grades[Grade rank] > WorstGrade
+								|| (DtiLimit < 40 && Loans[Debt-to-income] > DtiLimit)
+						)
+					)
+				) + 0
+		formatString: #,0
+		lineageTag: 8db11f60-aafe-4767-a8af-a0e40888bed0
+
+	/// Share of loans outside the limits
+	measure 'Declined Share of Loans' = DIVIDE([Declined Loans], [Loans Count])
+		formatString: 0.0%
+		lineageTag: fe38c9ca-1397-4267-aee6-a56c939ba32e
+
+	/// Defaults among the declined loans
+	measure 'Defaults Avoided' =
+			VAR WorstGrade = [Worst Grade Rank]
+			VAR DtiLimit = [DTI Limit]
+			RETURN
+				CALCULATE(
+					[Defaults],
+					KEEPFILTERS(
+						FILTER(
+							SUMMARIZE(Loans, Grades[Grade rank], Loans[Debt-to-income]),
+							Grades[Grade rank] > WorstGrade
+								|| (DtiLimit < 40 && Loans[Debt-to-income] > DtiLimit)
+						)
+					)
+				) + 0
+		formatString: #,0
+		lineageTag: 14103b5a-0a18-49c5-85c9-01632c8ea816
+
+	/// Principal lost on the declined loans
+	measure 'Loss Avoided' =
+			VAR WorstGrade = [Worst Grade Rank]
+			VAR DtiLimit = [DTI Limit]
+			RETURN
+				CALCULATE(
+					[Principal Lost],
+					KEEPFILTERS(
+						FILTER(
+							SUMMARIZE(Loans, Grades[Grade rank], Loans[Debt-to-income]),
+							Grades[Grade rank] > WorstGrade
+								|| (DtiLimit < 40 && Loans[Debt-to-income] > DtiLimit)
+						)
+					)
+				) + 0
+		formatString: \$#,0
+		lineageTag: a2de0e0e-5c0a-42ac-86fd-cefddaf226f5
+
+	/// Dollars lent on the declined loans
+	measure 'Lending Given Up' =
+			VAR WorstGrade = [Worst Grade Rank]
+			VAR DtiLimit = [DTI Limit]
+			RETURN
+				CALCULATE(
+					[Amount Lent],
+					KEEPFILTERS(
+						FILTER(
+							SUMMARIZE(Loans, Grades[Grade rank], Loans[Debt-to-income]),
+							Grades[Grade rank] > WorstGrade
+								|| (DtiLimit < 40 && Loans[Debt-to-income] > DtiLimit)
+						)
+					)
+				) + 0
+		formatString: \$#,0
+		lineageTag: a04a0bc5-cf0e-4532-95ab-6f5ceb23d7e5
+
+	/// Interest received on the declined loans, including those that later defaulted
+	measure 'Interest Given Up' =
+			VAR WorstGrade = [Worst Grade Rank]
+			VAR DtiLimit = [DTI Limit]
+			RETURN
+				CALCULATE(
+					SUM(Loans[Interest received]),
+					KEEPFILTERS(
+						FILTER(
+							SUMMARIZE(Loans, Grades[Grade rank], Loans[Debt-to-income]),
+							Grades[Grade rank] > WorstGrade
+								|| (DtiLimit < 40 && Loans[Debt-to-income] > DtiLimit)
+						)
+					)
+				) + 0
+		formatString: \$#,0
+		lineageTag: b654c63d-9913-43b4-b700-000d593be297
+
+	/// Dollars lent on the accepted loans
+	measure 'Lending Kept' = [Amount Lent] - [Lending Given Up]
+		formatString: \$#,0
+		lineageTag: c9664aff-f136-489e-bb69-53f434394763
+
+	/// Default rate of the accepted loans
+	measure 'Default Rate After the Policy' =
+			VAR KnownDeclined =
+				VAR WorstGrade = [Worst Grade Rank]
+				VAR DtiLimit = [DTI Limit]
+				RETURN
+					CALCULATE(
+						[Loans With Known Outcome],
+						KEEPFILTERS(
+							FILTER(
+								SUMMARIZE(Loans, Grades[Grade rank], Loans[Debt-to-income]),
+								Grades[Grade rank] > WorstGrade
+									|| (DtiLimit < 40 && Loans[Debt-to-income] > DtiLimit)
+							)
+						)
+					)
+			RETURN
+				DIVIDE([Defaults] - [Defaults Avoided], [Loans With Known Outcome] - KnownDeclined)
+		formatString: 0.0%
+		lineageTag: 61a3dc03-82f3-4d9e-b3e3-67a4412f0211
+
+	measure 'Policy in Words' =
+			VAR GradeText = IF([Worst Grade Rank] = 1, "grade A only", IF([Worst Grade Rank] = 7, "every grade", "grades A to " & MID("ABCDEFG", [Worst Grade Rank], 1)))
+			VAR DtiText = IF([DTI Limit] >= 40, "with any debt-to-income", "with debt-to-income up to " & [DTI Limit] & "%")
+			RETURN
+				"Accept " & GradeText & ", " & DtiText
+		lineageTag: 58577aa6-bc61-43a3-a282-b7c93fcb038b
+
+	measure 'Policy Result' =
+			VAR Saved = [Loss Avoided]
+			VAR Given = [Interest Given Up]
+			VAR Net = Saved - Given
+			RETURN
+				IF(
+					[Declined Loans] = 0,
+					"These limits decline no loans. Move a slider to test a policy.",
+					"Avoids " & FORMAT(DIVIDE(Saved, [Principal Lost]), "0%") & " of losses for " & FORMAT(DIVIDE([Lending Given Up], [Amount Lent]), "0%")
+						& " of lending. But the declined loans paid " & FORMAT(Given / 1000000, "$#,0") & "M of interest and lost " & FORMAT(Saved / 1000000, "$#,0")
+						& "M, so the lender would be " & FORMAT(ABS(Net) / 1000000, "$#,0") & "M " & IF(Net < 0, "worse", "better") & " off, before fees and funding costs."
+				)
+		lineageTag: e301e5d6-ad58-48d3-b840-71e955529719
+
+	/// Number of loans at each step
+	measure 'Row Count' = SUM('Row counts'[Number of loans])
+		formatString: #,0
+		lineageTag: a24682e3-fc68-4cc2-a329-5dee1a604398
+
+	/// Loans with no debt-to-income. They are always accepted
+	measure 'Unknown DTI Loans' = COUNTBLANK(Loans[Debt-to-income]) + 0
+		formatString: #,0
+		lineageTag: f15b49a1-9a60-466e-8718-19d50443c056
+
+	/// Number of loans, as text
+	measure 'Loans in Words' = FORMAT([Loans Count], "#,0", "en-US")
+		lineageTag: 617c75f9-49b1-498d-8158-4471c213b225
+
+	/// Loans by risk level. Three loans have none
+	measure 'Loans With Risk Level' = CALCULATE([Loans Count], KEEPFILTERS(Loans[Risk level] <> "Unknown"))
+		formatString: #,0
+		lineageTag: 27754870-a10e-46f1-b085-38847f8f8ca0
+
+	/// Marks the three shortlisted groups
+	measure 'Shortlist Colour' = IF(SELECTEDVALUE(Segments[Status]) = "Shortlist", "#FDDCCB")
+		lineageTag: f484ac70-501b-4dd3-9f4c-af023c5d5809
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 71364c71-485c-44af-b65b-62b3ef2b1cc7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition Metrics = calculated
+		mode: import
+		source = ROW("Placeholder", BLANK())
+
