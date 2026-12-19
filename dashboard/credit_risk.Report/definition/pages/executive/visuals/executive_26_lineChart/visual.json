@@ -291,6 +291,45 @@
                   "Value": "'Scalar'"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Months since issue'"
+                }
+              }
+            },
+            "titleFontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "titleBold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#666666'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -350,7 +389,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'2015 loans went bad faster than 2013 and 2014 loans'"
+                  "Value": "'2013 loans did best, and 2015 loans worst'"
                 }
               }
             }
@@ -488,7 +527,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'2015 loans went bad faster than 2013 and 2014 loans'"
+                  "Value": "'2013 loans did best, and 2015 loans worst'"
                 }
               }
             }

@@ -272,6 +272,20 @@
                   "Value": "'Number of defaults'"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "70000D"
+                }
+              }
             }
           }
         }
@@ -327,61 +341,6 @@
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#191919'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Segments"
-                          }
-                        },
-                        "Property": "Status"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Shortlist'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
           }
         }
       ],
@@ -500,7 +459,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'In orange, from left to right: incomes under $40,000, credit scores of 660 to 679, and renters. Hover over any dot for its name.'"
+                  "Value": "'Shortlist in orange. Hover over any dot for its name.'"
                 }
               }
             }

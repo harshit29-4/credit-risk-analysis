@@ -269,6 +269,28 @@ table Metrics
 				"Accept " & GradeText & ", " & DtiText
 		lineageTag: 58577aa6-bc61-43a3-a282-b7c93fcb038b
 
+	/// Yearly funding cost above which declining the loans would have paid off, on loans with a known outcome. The balance owed is estimated as interest paid / yearly rate
+	measure 'Break-even Funding Cost' =
+			VAR WorstGrade = [Worst Grade Rank]
+			VAR DtiLimit = [DTI Limit]
+			VAR Declined =
+				FILTER(
+					SUMMARIZE(Loans, Grades[Grade rank], Loans[Debt-to-income]),
+					Grades[Grade rank] > WorstGrade
+						|| (DtiLimit < 40 && Loans[Debt-to-income] > DtiLimit)
+				)
+			VAR Interest = CALCULATE(SUM(Loans[Interest received]), KEEPFILTERS(Declined), KEEPFILTERS(Loans[Outcome unknown] = FALSE()))
+			VAR BalanceYears =
+				CALCULATE(
+					SUMX(Loans, DIVIDE(Loans[Interest received], Loans[Interest rate] / 100)),
+					KEEPFILTERS(Declined),
+					KEEPFILTERS(Loans[Outcome unknown] = FALSE())
+				)
+			RETURN
+				DIVIDE(Interest - [Loss Avoided], BalanceYears)
+		formatString: 0.0%
+		lineageTag: 3c0d5f52-7a41-4b0e-9d1c-52f1a86be7d4
+
 	measure 'Policy Result' =
 			VAR Saved = [Loss Avoided]
 			VAR Given = [Interest Given Up]
@@ -280,6 +302,7 @@ table Metrics
 					"Avoids " & FORMAT(DIVIDE(Saved, [Principal Lost]), "0%") & " of losses for " & FORMAT(DIVIDE([Lending Given Up], [Amount Lent]), "0%")
 						& " of lending. But the declined loans paid " & FORMAT(Given / 1000000, "$#,0") & "M of interest and lost " & FORMAT(Saved / 1000000, "$#,0")
 						& "M, so the lender would be " & FORMAT(ABS(Net) / 1000000, "$#,0") & "M " & IF(Net < 0, "worse", "better") & " off, before fees and funding costs."
+						& IF(Net < 0, " Declining them pays off only if funding costs more than about " & FORMAT([Break-even Funding Cost], "0.0%") & " a year.", "")
 				)
 		lineageTag: e301e5d6-ad58-48d3-b840-71e955529719
 

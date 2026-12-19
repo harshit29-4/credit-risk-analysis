@@ -4,7 +4,9 @@
 
 **Tools:** SQL (DuckDB) · Python (pandas, statsmodels, lifelines) · Power BI
 
-![Dashboard overview: 14.0% of loans defaulted, $523.6 million was lost, and grades C and D caused 55% of the losses](reports/figures/dashboard_1_overview.png)
+**Author:** Harshit Kumar · [LinkedIn](https://www.linkedin.com/in/harshit-kumar-099b292b2/)
+
+![The Power BI dashboard, page by page. On the last page, two sliders replay past loans under stricter limits](reports/figures/dashboard.gif)
 
 ## Key findings
 
@@ -36,7 +38,7 @@
 
 | Page | What it answers |
 |---|---|
-| Overview (above) | Which borrowers drive the losses, and what should change? |
+| [Overview](reports/figures/dashboard_1_overview.png) | Which borrowers drive the losses, and what should change? |
 | [Executive summary](reports/figures/dashboard_2_executive.png) | How did lending, defaults, losses and margins develop, and what could a downturn cost? |
 | [Who defaults](reports/figures/dashboard_3_groups.png) | Which groups have a high default rate, and which hold the most defaults? |
 | [Explore loans](reports/figures/dashboard_4_explore.png) | Filters by year, grade, credit score, debt-to-income, income and purpose, down to single loans |

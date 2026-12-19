@@ -79,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "2. Stop lending to grades F and G at these prices",
+                    "value": "2. Pause grades F and G at 2015 prices",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",
@@ -91,7 +91,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Their 2015 loans lost more than they paid in interest. They were under 1% of lending, so little volume is at stake.",
+                    "value": "Their 2015 loans lost more than they paid in interest, on under 1% of lending.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -115,7 +115,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "3. Review three borrower groups first",
+                    "value": "3. Review loan size and price for three overlapping groups",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",
@@ -151,7 +151,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "4. Do not rely on a blanket cut-off",
+                    "value": "4. Track defaults by month 12",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",
@@ -163,7 +163,43 @@
               {
                 "textRuns": [
                   {
-                    "value": "Declining everyone above a limit also gives up the interest of the many who repay. Test it on the What-if page.",
+                    "value": "The rise already showed in the first year. Update risk rates by grade every quarter.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "6pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "5. Do not use a blanket cut-off",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
+                      "color": "#0E3D7E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "It gives up more interest than it saves, unless money costs over about 5% a year.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
