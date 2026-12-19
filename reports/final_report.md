@@ -2,7 +2,7 @@
 
 Which borrowers drive the losses on LendingClub's 36-month loans, and what should a lender change? This report covers 589,635 loans issued 2012 to 2015, worth $7.45 billion, with payments followed to March 2019.
 
-**The answer in three sentences.** One in seven borrowers defaulted, and 7 cents of every dollar lent was lost. Risk rose after 2013 while prices fell, so by 2015 the weak grades earned almost nothing after losses. The better response is to reprice and monitor, not to decline whole groups.
+**The answer in three sentences.** One in seven borrowers defaulted, and 7 cents of every dollar lent was lost. Risk rose from 2013 to 2015 while prices fell, so by 2015 the weak grades earned almost nothing after losses. The better response is to reprice and monitor, not to decline whole groups.
 
 ## Key insights
 
@@ -24,7 +24,7 @@ Which borrowers drive the losses on LendingClub's 36-month loans, and what shoul
 
 ### 3. The middle grades lose the most money
 
-**Grades C and D: 37% of the money lent, 55% of the losses.** Grades E to G have the highest default rates but are only 4% of lending.
+**Grades C and D: 37% of the money lent, 55% of the losses.** Grades E to G have the highest default rates but are only 4% of this lending. They are a bigger part of 60-month loans, which this report leaves out: with those included, they are about 14%.
 
 **What it means:** cutting losses by a tenth in grades C and D would have saved about $29 million. The same cut in grades F and G would have saved $1 million.
 
@@ -40,7 +40,7 @@ Which borrowers drive the losses on LendingClub's 36-month loans, and what shoul
 
 ### 5. The warning signs came early
 
-**By month 12, 4.7% of 2015 loans had defaulted, against 3.8% of 2013 loans.** For loans from the third quarter of 2016 it was 6.0%. Half of all defaults happen by month 17. The first year brings 31% of defaults but 45% of the losses, because early defaulters still owe most of the loan.
+**By month 12, 4.7% of 2015 loans had defaulted, against 3.8% of 2013 loans.** 2013 was the best year, not the normal one: 2012 loans stood at 4.6%, close to 2015, although fewer of them defaulted in the end (13.6% against 14.9%). For loans from the third quarter of 2016 it was 6.0%. Half of all defaults happen by month 17. The first year brings 31% of defaults but 45% of the losses, because early defaulters still owe most of the loan.
 
 **What it means:** a lender does not have to wait three years to see a problem. Defaults by month 12 show it.
 
@@ -71,8 +71,8 @@ These are judgements built on the findings, not tested results.
 | 1 | **Reprice grades D and E.** | Their margin fell from about 12% to 4.5% and 1.6%. | Enough borrowers accept a higher rate, and it does not cause many more defaults. |
 | 2 | **Pause grades F and G at 2015 prices.** | Their 2015 loans lost 3.1% of the money lent after interest. They were under 1% of lending. | Prices stay where they were. Over all four years together, these grades did cover their losses. |
 | 3 | **Review loan size and price for borrowers who match two or more of the three groups.** | They hold 38% of defaults. | Smaller loans reduce losses. This needs a test. |
-| 4 | **Track defaults by month 12, and update risk rates by grade every quarter.** | The rise was visible in the first year. | A bad first year still points to a bad final result, as it did for 2013 and 2015 loans. |
-| 5 | **Do not use a blanket cut-off.** | See the table below. | The comparison leaves out fees and funding costs. |
+| 4 | **Track defaults by month 12, and update risk rates by grade every quarter.** | The rise was visible in the first year. | A bad first year still points to a bad final result, as it did for 2013 and 2015 loans. The link is not exact: 2012 loans started almost as badly as 2015 loans and ended better. |
+| 5 | **Do not use a blanket cut-off.** | See the table below. | Funding costs the lender less than about 5% a year. |
 
 ### Why not simply decline the riskiest loans?
 
@@ -86,7 +86,11 @@ Declining a loan avoids its loss but also gives up its interest. The table repla
 | Grades A to D, and debt-to-income up to 30% | 11.8% | $103M | $156M | -$53M |
 | Decline anyone in two or more of the three groups | 27.2% | $159M | $262M | -$103M |
 
-None of these limits would have paid for itself on past loans. This is not a forecast. It also leaves out what the money would have earned elsewhere, which would make strict limits look better. The what-if page of the dashboard lets you try other limits.
+None of these limits would have paid for itself on past loans. This is not a forecast, and it leaves out fees and funding costs.
+
+**When would a cut-off pay off?** When the lender's money is expensive enough. The loans declined by the strictest grade and debt-to-income limits (A to D, up to 30%) earned $53 million more than they lost. Spread over the balance borrowers owed each year, that is about 5.2% a year. If funding costs more than that, declining them would have been better. For the other four limits the break-even is between 4.4% and 5.4%. The balance is estimated from the interest each loan paid and its rate.
+
+The what-if page of the dashboard lets you try other limits.
 
 ## Fairness
 

@@ -15,6 +15,11 @@ SELECT segment AS grade, loans, default_rate_pct, 100 * lent / sum(lent) OVER ()
        100 * lost / sum(lost) OVER () AS lost_share_pct, lost / 1e6 AS lost_millions, margin_pct
 FROM segment_metrics WHERE dimension = 'Grade' AND issue_year IS NULL ORDER BY grade;
 
+-- name: grade_shares_both_terms
+-- Grades E to G as a share of the money lent, with and without the 60-month loans
+SELECT coalesce(term_months::VARCHAR, 'Both') AS term_months, 100 * sum(funded_amnt) FILTER (grade > 'D') / sum(funded_amnt) AS e_to_g_lent_share_pct
+FROM cohort_loans WHERE issue_year BETWEEN 2012 AND 2015 GROUP BY ROLLUP (term_months) ORDER BY term_months;
+
 -- name: grade_years
 -- Default rate with its 95% range, contract rate and margin by grade, 2013 against 2015
 SELECT segment AS grade, issue_year, resolved, lent / 1e6 AS lent_millions, default_rate_pct, ci_low_pct, ci_high_pct,
@@ -36,7 +41,10 @@ WITH loans AS (
 SELECT policy, count(*) AS declined, 100.0 * count(*) / (SELECT count(*) FROM loans) AS declined_pct,
        count(*) FILTER (default_flag) AS defaults_avoided, sum(lent) / 1e6 AS lending_given_up_millions,
        sum(realised_loss) / 1e6 AS loss_avoided_millions, sum(total_rec_int) / 1e6 AS interest_given_up_millions,
-       (sum(realised_loss) - sum(total_rec_int)) / 1e6 AS net_millions
+       (sum(realised_loss) - sum(total_rec_int)) / 1e6 AS net_millions,
+       -- Interest paid / yearly rate = the balance owed, added up over the years. If funding costs more than
+       -- this share of that balance a year, declining the loans would have paid off
+       100 * (sum(total_rec_int) - sum(realised_loss)) / sum(total_rec_int / (int_rate / 100)) AS break_even_funding_pct
 FROM policies JOIN loans USING (loan_id) GROUP BY policy ORDER BY declined;
 
 -- name: region_fairness

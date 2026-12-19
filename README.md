@@ -1,6 +1,6 @@
 # Credit Risk Analysis
 
-**Which borrowers drive a lender's losses, and what should it change?** I analysed 589,635 LendingClub loans worth $7.45 billion to find out who defaults, when, how much money is lost, and what to do about it.
+**Which borrowers drive a lender's losses, and what should it change?** I analysed 589,635 LendingClub loans with a 36-month term, issued 2012 to 2015 and worth $7.45 billion, to find out who defaults, when, how much money is lost, and what to do about it.
 
 **Tools:** SQL (DuckDB) · Python (pandas, statsmodels, lifelines) · Power BI
 
@@ -9,11 +9,11 @@
 ## Key findings
 
 1. **Risk rose while prices fell.** The default rate on grade E loans went from 23.3% (2013) to 32.8% (2015), while their average interest rate fell from 21.6% to 19.1%. What was left after losses dropped from 12.1% to 1.6% of the money lent.
-2. **The middle grades lose the most money.** Grades C and D got 37% of the money and caused 55% of the losses. The riskiest grades, E to G, are only 4% of lending.
+2. **The middle grades lose the most money.** Grades C and D got 37% of the money and caused 55% of the losses. The riskiest grades, E to G, are only 4% of these 36-month loans by value (about 14% if 60-month loans are included).
 3. **Three overlapping groups stand out:** credit scores of 660 to 679, renters, and incomes under $40,000. Loans that match at least two are 27% of loans and 38% of defaults.
-4. **Strict cut-offs would have backfired.** Accepting only grades A to D with a debt-to-income of up to 30% would have avoided $103 million of losses, but given up $156 million of interest.
+4. **Strict cut-offs would have backfired, unless the lender's money was expensive.** Accepting only grades A to D with a debt-to-income of up to 30% would have avoided $103 million of losses, but given up $156 million of interest. That trade only pays off if funding costs the lender more than about 5.2% a year.
 
-**My recommendation:** raise prices on grades D and E, review loan size and price for the overlapping groups, and track defaults in the first 12 months as an early warning.
+**My recommendations:** reprice grades D and E, pause grades F and G at 2015 prices, review loan size and price for the overlapping groups, track defaults by month 12 as an early warning, and do not use a blanket cut-off.
 
 *Grades run from A (safest) to G. The amounts left after losses are before fees and funding costs. These are associations among approved loans, not causes.*
 
